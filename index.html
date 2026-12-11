@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xe-100 Litvínov – Záluží</title>
+<meta name="claude:search" content="Projektový web studie proveditelnosti malé modulární jaderné elektrárny se čtyřmi reaktory Xe-100 v chemickém areálu. Stránka shrnuje lokalitu, technologii, povolování, ekonomický model s grafy, bezpečnost, harmonogram a doporučení investorovi. Vypadá jako technický list průmyslového projektu s ilustrací elektrárny napojené parovodem na chemičku.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: věcná inženýrská studie pro investora, sebevědomá, bez reklamních frází
+   IDEA: technický list průmyslového projektu – každá sekce jako list výkresové dokumentace
+   PICTURE: řez krajinou – Krušné hory, čtyři moduly Xe-100 a parovod do krakovacích kolon chemičky
+   COLOUR and TYPE: hluboká grafitově modrá #0e2233, bílá, parní oranžová #f47230, ocelová modrá #257de0; Archivo + Source Sans 3
+   LAYOUT: plný hero s ilustrací, lišta klíčových čísel, sekce s dvousloupcovým textem a širokými obrázky */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1620);--ink:light-dark(#13202b,#e6edf2);--mut:light-dark(#53636f,#9fb0bd);--deep:#0e2233;--or:#f47230;--bl:#257de0;--line:light-dark(#dbe2e7,#24394a);--soft:light-dark(#f1f5f8,#11222f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:14px}h3{font-size:20px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:70ch}a{color:var(--bl)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:1px solid #1d3a52}
+nav .in{display:flex;gap:4px;align-items:center;padding:0 max(5vw,16px);max-width:none;white-space:nowrap}
+nav b{font-family:Archivo;margin-right:14px;font-size:15px}
+nav a{color:#c9d6e0;text-decoration:none;font-size:15px;padding:14px 10px;display:inline-block;flex:none}
+nav a:hover,nav a:focus-visible{color:#fff;outline:none;box-shadow:inset 0 -3px 0 var(--or)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="in scroll"><b>Xe-100 · Záluží</b>
+<a href="#projekt">Projekt</a><a href="#lokalita">Lokalita</a><a href="#technologie">Technologie</a><a href="#povolovani">Povolování</a><a href="#ekonomika">Ekonomika</a><a href="#bezpecnost">Provoz a bezpečnost</a><a href="#harmonogram">Harmonogram</a><a href="#doporuceni">Doporučení</a></div></nav>
+
+<style>
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(34px,5vw,58px);font-weight:800;margin:6px 0 16px}
+.hero .k{color:#f9a577;font-weight:600;font-size:16px}
+.hero p{color:#d3dee6;font-size:18px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}}
+</style>
+<header class="band hero" id="projekt"><div class="in">
+<div style="padding-bottom:clamp(24px,4vw,56px)">
+<div class="k">Studie proveditelnosti · Jaderná energetika (ZJE) 2026 · FEL ZČU</div>
+<h1>Jaderná pára pro chemičku v Záluží</h1>
+<p>Navrhujeme čtyři malé modulární reaktory X-energy Xe-100 (800 MWt / 320 MWe) přímo v areálu ORLEN Unipetrol u Litvínova. Nahradí uhelnou teplárnu T700, dodají páru 565 °C pro chemickou výrobu a zbytek tepla promění v elektřinu.</p>
+<p style="color:#9fb3c2;font-size:15px">Petr Konop a Adam Hovorka</p>
+</div>
+<svg viewBox="0 0 720 380" role="img" aria-label="Ilustrace: čtyři moduly Xe-100 napojené parovodem na kolony chemického areálu pod Krušnými horami">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16324a"/><stop offset="1" stop-color="#244a66"/></linearGradient>
+<linearGradient id="silo" x1="0" x2="1"><stop offset="0" stop-color="#e9eef2"/><stop offset=".55" stop-color="#c3cfd8"/><stop offset="1" stop-color="#8fa2b1"/></linearGradient>
+<linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#b8c5cf"/><stop offset=".5" stop-color="#8ea1b0"/><stop offset="1" stop-color="#607686"/></linearGradient>
+<radialGradient id="puff"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<g id="mod"><rect x="-26" y="-118" width="52" height="118" fill="url(#silo)"/><ellipse cx="0" cy="-118" rx="26" ry="9" fill="#f4f7f9"/><rect x="-26" y="-60" width="52" height="6" fill="#f47230"/></g>
+<g id="tw"><rect x="-9" y="-190" width="18" height="190" fill="url(#col)"/><rect x="-12" y="-150" width="24" height="5" fill="#5c7080"/><rect x="-12" y="-90" width="24" height="5" fill="#5c7080"/></g></defs>
+<rect width="720" height="380" fill="url(#sky)"/>
+<path d="M0 190 L70 150 140 170 220 120 300 150 380 110 470 145 560 115 640 150 720 130 V260 H0Z" fill="#1b3a52"/>
+<path d="M0 225 L120 205 260 215 420 195 560 210 720 200 V270 H0Z" fill="#2a4e68"/>
+<text x="560" y="104" fill="#9fb3c2" font-size="13" font-family="Source Sans 3">Krušné hory</text>
+<ellipse cx="200" cy="120" rx="90" ry="34" fill="url(#puff)" opacity=".35"/>
+<ellipse cx="560" cy="70" rx="70" ry="26" fill="url(#puff)" opacity=".3"/>
+<rect x="0" y="300" width="720" height="80" fill="#0a1a27"/>
+<rect x="0" y="296" width="720" height="6" fill="#3b5b73"/>
+<g transform="translate(0,300)"><use href="#mod" x="70"/><use href="#mod" x="140"/><use href="#mod" x="210"/><use href="#mod" x="280"/></g>
+<rect x="40" y="290" width="270" height="10" fill="#d7e0e6"/>
+<path d="M300 236 H440 V170 H600" fill="none" stroke="#f47230" stroke-width="7" stroke-linecap="round"/>
+<path d="M300 236 H440 V170 H600" fill="none" stroke="#ffd0b4" stroke-width="2" stroke-dasharray="6 10"/>
+<g transform="translate(0,300)"><use href="#tw" x="520"/><use href="#tw" x="560"/><use href="#tw" x="600"/><rect x="630" y="-120" width="70" height="120" fill="#7d909e"/><rect x="630" y="-120" width="70" height="8" fill="#9db0bd"/></g>
+<rect x="690" y="120" width="6" height="60" fill="#5c7080"/><path d="M693 120 q-8 -18 0 -30 q8 12 0 30" fill="#f47230"/>
+<text x="70" y="332" fill="#e6edf2" font-size="14" font-family="Archivo" font-weight="600">4 × Xe-100</text>
+<text x="70" y="352" fill="#9fb3c2" font-size="13" font-family="Source Sans 3">800 MWt · 320 MWe</text>
+<text x="330" y="226" fill="#ffd0b4" font-size="13" font-family="Source Sans 3">pára 565 °C / 16,5 MPa</text>
+<text x="515" y="332" fill="#e6edf2" font-size="14" font-family="Archivo" font-weight="600">Chemický areál Záluží</text>
+<text x="515" y="352" fill="#9fb3c2" font-size="13" font-family="Source Sans 3">průměrný odběr ≈ 360 MWt</text>
+</svg>
+</div></header>
+
+<style>
+.kpi{background:var(--soft);border-bottom:1px solid var(--line)}
+.kpi .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.kpi div b{display:block;font-family:Archivo;font-size:clamp(24px,2.6vw,32px);line-height:1.1;white-space:nowrap}
+.kpi div span{color:var(--mut);font-size:15px}
+@media(max-width:820px){.kpi .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band kpi" style="padding-block:28px"><div class="in">
+<div><b>800 MWt</b><span>4 moduly po 200 MWt / 80 MWe</span></div>
+<div><b>565 °C</b><span>pára 16,5 MPa – víc než T700</span></div>
+<div><b>≈ 80 mld. Kč</b><span>odhad investice (11 000 USD/kWe)</span></div>
+<div><b>−10,4 mld. Kč</b><span>NPV bez podpory, IRR 5,3 %</span></div>
+<div><b>2040</b><span>zahájení provozu, životnost 60 let</span></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.lead{font-size:19px}
+</style>
+<section class="band"><div class="in two">
+<div><h2>Proč SMR v chemickém areálu</h2>
+<p class="lead">Chemička v Záluží potřebuje nepřetržitě velké množství vysokotlaké páry. Dnes ji dodává šedesát let stará uhelná teplárna T700, která končí, a náhrada plynem znamená drahé palivo a emisní povolenky.</p>
+<p>Malé modulární reaktory se uplatňují hlavně jako náhrada uhelných zdrojů a jako zdroj průmyslového tepla. Ve světě už jaderné teplo pro chemii plánuje Dow v Texasu (projekt Long Mott se čtyřmi Xe-100), v Polsku ORLEN se Synthosem a čínský vysokoteplotní HTR-PM je v provozu od roku 2023.</p></div>
+<div><h2>A proč právě Xe-100</h2>
+<p>Lehkovodní SMR, se kterými počítá ČEZ, vyrábějí sytou páru jen kolem 290 °C. Síť areálu a kompresory etylenové jednotky ale pracují s párou až 540 °C. Vysokoteplotní reaktor chlazený heliem Xe-100 dává páru 565 °C a 16,5 MPa, a pokryje tak všechny úrovně parní sítě.</p>
+<p>Litvínov je od roku 2025 v Politice územního rozvoje ČR mezi plochami pro nové jaderné zdroje, není ale lokalitou ČEZ. Projekt proto stavíme jako investici chemického podniku, stejně jako Dow v USA.</p></div>
+</div></section>
+
+<style>
+.crit{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0 20px}
+.crit th,.crit td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.crit th{font-family:Archivo;font-weight:600;font-size:14px;color:var(--mut)}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.ok{background:light-dark(#dff3ea,#123a2c);color:light-dark(#11663f,#8fe0b8)}.wa{background:light-dark(#fff0d6,#3a2a0e);color:light-dark(#8a5200,#ffc56b)}.cr{background:light-dark(#fde2dc,#43180f);color:light-dark(#a3260d,#ff9b83)}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:6px;background:#fff;border:1px solid var(--line)}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:820px){.figs{grid-template-columns:1fr}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;padding:10px 12px 10px 48px;position:relative;background:var(--soft);border-radius:6px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;font:600 14px/26px Archivo;text-align:center}
+</style>
+<section class="band" id="lokalita" style="background:var(--soft)"><div class="in">
+<h2>Lokalita: vhodná, ale s jednou zásadní podmínkou</h2>
+<p class="lead">Areál má vodu, parní síť, blízkou rozvodnu i dopravu. Celý ale leží na poddolovaném území a v blízkosti krušnohorského zlomu – obě rizika musí vyřešit podrobný průzkum.</p>
+<div class="scroll"><table class="crit stack">
+<thead><tr><th>Kritérium</th><th>Hodnocení</th><th>Co jsme zjistili</th></tr></thead>
+<tbody>
+<tr><td>Poddolování</td><td><span class="tag cr">kritické</span></td><td>Celý areál v poddolovaném území č. 1405 „Ružodol“, v areálu jámy Minerva – Viktoria I (192 a 191 m).</td></tr>
+<tr><td>Zlomy</td><td><span class="tag wa">podmínka</span></td><td>Krušnohorský zlom ≈ 4,3 km od středu areálu, tedy uvnitř 5km pásma vyhlášky 378/2016 Sb.; aktivita není prokázána ani vyloučena.</td></tr>
+<tr><td>Seismicita</td><td><span class="tag ok">zvládnutelná</span></td><td>Návrhové zrychlení 0,2 g vodorovně a 0,1 g svisle.</td></tr>
+<tr><td>Voda</td><td><span class="tag ok">vyhovuje</span></td><td>Průmyslový vodovod z Ohře 2,3 m³/s, elektrárna potřebuje 0,06–0,22 m³/s.</td></tr>
+<tr><td>Povodně</td><td><span class="tag ok">vyhovuje</span></td><td>Zastavěná část areálu leží mimo stoletou vodu Bíliny.</td></tr>
+<tr><td>Obyvatelstvo</td><td><span class="tag ok">vyhovuje</span></td><td>Nejbližší obec Louka u Litvínova ≈ 3,7 km, Litvínov ≈ 5 km, Most ≈ 6 km.</td></tr>
+<tr><td>Příroda</td><td><span class="tag wa">podmínka</span></td><td>Hned za Bílinou EVL Kopistská výsypka – v EIA bude nutné naturové hodnocení.</td></tr>
+<tr><td>Síť a doprava</td><td><span class="tag ok">vyhovuje</span></td><td>Rozvodna Chotějovice ≈ 7 km; velké díly po Labi do Ústí a dál silnicí.</td></tr>
+<tr><td>Vnější rizika</td><td><span class="tag wa">podmínka</span></td><td>Sousední petrochemie (požár 2024, výbuch 2015, blackout 2025) – odstupy a odolné budovy.</td></tr>
+</tbody></table></div>
+<div class="two">
+<div><h3>Řešení poddolování</h3>
+<ol class="steps">
+<li>Archivní rešerše v Geofondu a důlních mapách.</li>
+<li>Geofyzika a vrty, pak rozhodovací bod: rozsáhlé dutiny = lokalitu opustit.</li>
+<li>Umístit jaderný ostrov mimo dobývky a bezpečnostní pásma jam.</li>
+<li>Vyplnit zbylé dutiny injektáží cementopopílkové směsi.</li>
+<li>Postavit moduly na tuhou železobetonovou desku.</li>
+<li>Sledovat sedání po celou dobu provozu.</li>
+</ol>
+<p style="margin-top:12px">Odhad nákladů <b>0,4–0,9 mld. Kč</b> včetně 30% rezervy a zpoždění 6–12 měsíců. U zlomu požadujeme paleoseismický posudek a pravděpodobnostní analýzu seismického ohrožení (PSHA).</p></div>
+<div class="figs" style="grid-template-columns:1fr;margin-top:22px">
+<figure><img src="img/areal.jpg" alt="Mapa poddolovaného území Ružodol a chemického areálu Záluží" loading="lazy"><figcaption>Poddolované území č. 1405 „Ružodol“ (žlutě) a chemický areál. Zdroj: ČGS, © ČÚZK.</figcaption></figure>
+</div></div>
+<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<figure><img src="img/zlom.jpg" alt="Měření vzdálenosti areálu od krušnohorského zlomu na geologické mapě" loading="lazy"><figcaption>Vzdálenost od okraje krystalinika Krušných hor ≈ 4,3 km (vlastní měření v mapě ČGS 1 : 50 000).</figcaption></figure>
+<figure><img src="img/povodne.jpg" alt="Mapa záplavových území Q100 v okolí areálu" loading="lazy"><figcaption>Záplavová území Q100 v okolí areálu. Zdroj: Povodňový plán ČR, DIBAVOD.</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:16px 0}
+.spec div{background:var(--bg);padding:14px 16px}.spec b{display:block;font-family:Archivo;font-size:20px}.spec span{color:var(--mut);font-size:15px}
+@media(max-width:700px){.spec{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="technologie"><div class="in">
+<h2>Technologie a konfigurace</h2>
+<div class="spec">
+<div><b>HTGR, helium + grafit</b><span>vysokoteplotní reaktor s oblázkovým ložem</span></div>
+<div><b>TRISO, HALEU 15,5 %</b><span>≈ 224 000 koulí na modul, výměna za provozu</span></div>
+<div><b>40–100 % výkonu</b><span>pružné sledování odběru páry</span></div>
+<div><b>RCCS ≥ 72 h</b><span>pasivní odvod tepla bez zásahu</span></div>
+<div><b>EPZ 400 m</b><span>zóna havarijního plánování (Long Mott)</span></div>
+<div><b>60 let, 95 %</b><span>životnost a faktor využití</span></div>
+</div>
+<div class="two">
+<p>Navrhujeme <b>čtyři moduly</b>: pokryjí instalovaný výkon T700 (≈ 670 MWt) i špičky, a když jeden modul stojí, zbylých 600 MWt stále pokryje průměrný odběr ≈ 360 MWt. Výkon se dělí pružně mezi páru a elektřinu; v základním režimu jde ≈ 360 MWt do páry a zbytek dává ≈ 176 MWe. Nové plynové kotle 270 MWt zůstávají jako záloha.</p>
+<p>Primární parní okruh oddělíme od procesní páry chemičky <b>parním měničem</b>, aby se kondenzát z chemie nevracel do parogenerátoru a radionuklidy nemohly přejít do produktu – stejně jako v osvědčených provozech Gösgen nebo Stade. Palivo HALEU se dnes vyrábí jen v USA (Centrus, TRISO-X), proto je jeho dodávka hlavním rizikem dodavatelského řetězce.</p>
+</div>
+</div></section>
+
+<style>
+.lic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:18px 0}
+.lic div{border-top:4px solid var(--bl);background:var(--soft);padding:10px 12px;border-radius:0 0 6px 6px}
+.lic b{display:block;font-family:Archivo;font-size:15px;line-height:1.2}.lic span{font-size:14px;color:var(--mut)}.lic i{font-style:normal;font-weight:600;color:var(--or);font-size:14px;white-space:nowrap}
+@media(max-width:900px){.lic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="povolovani" style="background:var(--soft)"><div class="in">
+<h2>Povolování: 12–15 let od průzkumu do provozu</h2>
+<p>Jaderné zařízení povoluje SÚJB podle atomového zákona č. 263/2016 Sb. postupně pro umístění, výstavbu, spouštění a provoz. Klíčová je novela č. 83/2025 Sb., která zavedla <b>předběžnou informaci SÚJB</b> – úřad dosud nikdy neposuzoval reaktor chlazený heliem. Licencování opřeme o stavební povolení NRC pro Long Mott a britské posouzení GDA.</p>
+<div class="lic">
+<div><b>Průzkum, předběžná informace</b><span>SÚJB, báňský úřad</span><br><i>2–3 roky</i></div>
+<div><b>EIA</b><span>MŽP, přeshraničně Sasko</span><br><i>2–3 roky</i></div>
+<div><b>Umístění, autorizace</b><span>SÚJB, MPO</span><br><i>1–2 roky</i></div>
+<div><b>Povolení stavby</b><span>DESÚ, SÚJB</span><br><i>1,5–2 roky</i></div>
+<div><b>Výstavba 4 modulů</b><span>dozor SÚJB</span><br><i>4–5 let</i></div>
+<div><b>Spouštění, provoz</b><span>SÚJB, ERÚ</span><br><i>1–2 roky</i></div>
+</div>
+<p>Systém řízení kvality vychází z vyhlášky č. 408/2016 Sb. a z programu jakosti projektu Long Mott. Jaderný ostrov a palivo navrhujeme objednat jako jeden balík u X-energy, konvenční část a stavbu samostatně – tam mají šanci české firmy jako Doosan Škoda Power, Škoda JS nebo ZAT.</p>
+</div></section>
+
+<style>
+.eco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:900px){.eco{grid-template-columns:1fr}}
+.num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.num div{background:var(--soft);border-radius:6px;padding:12px 14px}.num b{font-family:Archivo;font-size:24px;display:block;white-space:nowrap}.num span{font-size:14px;color:var(--mut)}
+.sc{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}.sc td{padding:7px 8px;border-bottom:1px solid var(--line)}.sc td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.pos{color:light-dark(#11663f,#8fe0b8)}.neg{color:light-dark(#a3260d,#ff9b83)}
+</style>
+<section class="band" id="ekonomika"><div class="in">
+<h2>Ekonomika: pára se vyplatí, elektřina ne</h2>
+<div class="eco">
+<div>
+<p>Vlastní DCF model v Excelu počítá v reálných cenách roku 2026, bez daní, s diskontní sazbou 7 %. Xe-100 zatím nikde nestojí, proto jsou náklady odhad podle metastudie INL a projektu Darlington.</p>
+<div class="num">
+<div><b>1 518 Kč</b><span>za MWh tepla z reaktoru (LCOH)</span></div>
+<div><b>1 699 Kč</b><span>za MWh páry z plynového kotle</span></div>
+<div><b>≈ 156 EUR</b><span>za MWh elektřiny z reaktoru vs. trh 90 EUR</span></div>
+<div><b>17 let</b><span>prostá návratnost od spuštění</span></div>
+</div>
+<p>Teplo z reaktoru je o 11 % levnější než pára z plynu. Elektřina ze zbylého tepla ale kvůli účinnosti 40 % vychází dráž, než za kolik se prodá – proto vychází celý projekt bez podpory ztrátově.</p>
+<table class="sc"><tbody>
+<tr><td>Základní scénář</td><td class="neg">−10,4 mld. Kč</td></tr>
+<tr><td>Zpoždění výstavby o 3 roky</td><td class="neg">−12,5 mld. Kč</td></tr>
+<tr><td>Investiční náklady +50 %</td><td class="neg">−29,8 mld. Kč</td></tr>
+<tr><td>Státní podpora 30 % investice</td><td class="pos">+1,0 mld. Kč</td></tr>
+<tr><td>Plyn 60 EUR/MWh, povolenka 120 EUR/t</td><td class="pos">+1,8 mld. Kč</td></tr>
+<tr><td>Levnější reaktor 7 000 USD/kWe, WACC 5 %</td><td class="pos">+20,1 mld. Kč</td></tr>
+</tbody></table>
+</div>
+<div style="display:grid;gap:18px">
+<figure><img src="img/lcoh.png" alt="Graf: náklady tepla z Xe-100 ve srovnání s parou z plynového kotle" loading="lazy"><figcaption>Nivelizované náklady tepla podle složek ve srovnání s parou z plynu.</figcaption></figure>
+<figure><img src="img/tornado.png" alt="Tornádový graf citlivosti NPV na hlavní vstupy" loading="lazy"><figcaption>Citlivost NPV: nejvíc rozhodují investiční náklady, cena kapitálu a cena plynu.</figcaption></figure>
+</div></div>
+<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<figure><img src="img/scenare.png" alt="Graf NPV v jednotlivých scénářích" loading="lazy"><figcaption>Čistá současná hodnota ve scénářích.</figcaption></figure>
+<figure><img src="img/cashflow.png" alt="Graf kumulovaného peněžního toku" loading="lazy"><figcaption>Kumulovaný peněžní tok základního scénáře.</figcaption></figure>
+</div>
+<p style="margin-top:18px">Financování: projektová společnost ORLEN Unipetrol s energetickým partnerem a případně státem, dlouhodobá smlouva o odběru páry typu take-or-pay a státní podpora, která by musela projít notifikací Evropské komise.</p>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cards div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.cards h3{margin-top:0}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="bezpecnost" style="background:var(--soft)"><div class="in">
+<h2>Provoz, lidé a bezpečnost</h2>
+<div class="cards">
+<div><h3>Lidé</h3><p>Elektrárna potřebuje 120–180 zaměstnanců (velký blok 500–700). Čtyři moduly řídí tříčlenná směna z jednoho velína. Nábor začne v roce 2033 z řad teplárny T700, elektráren Temelín a Dukovany, Řeže a technických škol; součástí kontraktu musí být simulátor Xe-100.</p></div>
+<div><h3>Smíšený areál</h3><p>Jaderný ostrov stojí v odstupu od pecí a skladů hořlavin, velín má filtraci proti toxickým plynům a provozovatel SMR smí z bezpečnostních důvodů omezit páru bez sankcí. Řídicí systémy odděluje datová dioda a platí zákon o kybernetické bezpečnosti (NIS2).</p></div>
+<div><h3>Havarijní scénáře</h3><p>Při ztrátě průtoku nebo tlaku helia se reakce sama utlumí a teplo odvede pasivní systém RCCS; palivo TRISO zadrží štěpné produkty i kolem 1 600 °C. Specifické jsou výbuch v chemičce, výpadek odběru páry a sedání podloží. Otevřenou otázkou je, zda SÚJB přijme zónu 400 m (Dukovany mají 20 km).</p></div>
+</div>
+<div class="two" style="margin-top:22px">
+<p><b>Vyřazení z provozu:</b> po roce 2099 navrhujeme okamžitou demontáž na 12–18 let. Rezerva na vázaném účtu je ≈ 8 mld. Kč, poplatek na jaderný účet ≈ 0,23 mld. Kč ročně.</p>
+<p><b>Vyhořelé palivo:</b> čtyři moduly vyřadí ≈ 250 000 koulí ročně (≈ 42 kanystrů). Ukládají se do pasivně chlazeného suchého skladu v areálu a pak přímo do hlubinného úložiště; výzvou je ozářený grafit s ¹⁴C.</p>
+</div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:3px solid var(--or)}
+.tl li{padding:14px 10px 0 0;position:relative}.tl li::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.tl b{display:block;font-family:Archivo;font-size:22px;white-space:nowrap}.tl span{font-size:15px;color:var(--mut)}
+@media(max-width:820px){.tl{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--or);padding-left:18px}.tl li{padding:0 0 14px}.tl li::before{top:4px;left:-28px}}
+</style>
+<section class="band" id="harmonogram"><div class="in">
+<h2>Harmonogram s rozhodovacími body</h2>
+<ol class="tl">
+<li><b>2027</b><span>průzkum lokality a předběžná informace SÚJB</span></li>
+<li><b>2029</b><span>G1: podloží a zlom – pokračovat, nebo ne</span></li>
+<li><b>2032</b><span>G2: povolení k umístění, smlouva s dodavatelem</span></li>
+<li><b>2034</b><span>povolení stavby a investiční rozhodnutí (FID)</span></li>
+<li><b>2040</b><span>zahájení provozu po pěti letech výstavby</span></li>
+<li><b>2099</b><span>konec provozu, vyřazení do ≈ 2118</span></li>
+</ol>
+<figure><img src="img/gantt.png" alt="Ganttův diagram přípravy, povolování a výstavby" loading="lazy"><figcaption>Podrobný harmonogram přípravy a výstavby 2027–2042.</figcaption></figure>
+</div></section>
+
+<style>
+.rec{background:var(--deep);color:#fff}.rec p{color:#d3dee6}.rec h2{color:#fff}
+.cond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.cond div{border-left:3px solid var(--or);padding:4px 0 4px 14px}.cond b{display:block;font-family:Archivo;font-size:17px;color:#fff}.cond span{color:#c4d2dc;font-size:15px}
+@media(max-width:900px){.cond{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.cond{grid-template-columns:1fr}}
+</style>
+<section class="band rec" id="doporuceni"><div class="in">
+<h2>Doporučení investorovi</h2>
+<p class="lead" style="color:#fff">Pokračovat, ale po etapách. Teď jen průzkum lokality za stovky milionů korun; o stavbě za ≈ 80 miliard rozhodnout až v roce 2034, kdy budou známé skutečné náklady prvních Xe-100 v USA.</p>
+<div class="cond">
+<div><b>Podloží a zlom</b><span>průzkum potvrdí, že poddolování lze zajistit a zlom není aktivní</span></div>
+<div><b>Palivo</b><span>dlouhodobá smlouva na HALEU schválená Zásobovací agenturou Euratomu</span></div>
+<div><b>SÚJB</b><span>kladná předběžná informace a zóna havarijního plánování v areálu</span></div>
+<div><b>Ekonomika</b><span>státní podpora, levný kapitál a smlouva na odběr páry</span></div>
+</div>
+<p style="margin-top:22px">Do té doby hledat další odběratele tepla – soustavu zásobování teplem Most–Litvínov, elektrifikaci procesů nebo výrobu vodíku – protože pára je nejcennějším produktem elektrárny.</p>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);font-size:15px;color:var(--mut)}footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer class="band" style="padding-block:24px"><div class="in">
+<span>Semestrální projekt ZJE 2026, FEL ZČU · Petr Konop, Adam Hovorka</span>
+<span>Čísla vycházejí ze závěrečné zprávy a vlastního ekonomického modelu; náklady jsou odhady.</span>
+</div></footer>
+
+<script>
+{const lab=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}};lab();const mo=new MutationObserver(lab);mo.observe(document.body,{childList:true,subtree:true});}
+</script>
+<style>
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+</style>
+</body>
+</html>
